@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loop & Lark — Handmade Crochet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wool:#F7F1E6;
+    --paper:#FFFDF8;
+    --ink:#2B2620;
+    --ink-soft:#5C5347;
+    --berry:#B23A48;
+    --berry-deep:#8E2A36;
+    --sage:#7C9473;
+    --sage-deep:#5D7255;
+    --mustard:#D9A441;
+    --mustard-deep:#B8842B;
+    --denim:#3C5A73;
+    --denim-deep:#2C4457;
+    --line: rgba(43,38,32,0.16);
+    --shadow: 0 1px 2px rgba(43,38,32,0.06), 0 8px 24px rgba(43,38,32,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--wool);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--denim); outline-offset:2px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(247,241,230,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  }
+  .logo svg{width:26px;height:26px;flex-shrink:0;}
+  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .nav-links a{text-decoration:none;font-size:0.95rem;font-weight:500;color:var(--ink-soft);transition:color .15s;}
+  .nav-links a:hover{color:var(--berry);}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .cart-btn{
+    position:relative;background:var(--ink);color:var(--wool);border:none;
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transition:transform .15s;
+  }
+  .cart-btn:hover{transform:scale(1.06);}
+  .cart-btn svg{width:19px;height:19px;}
+  .cart-count{
+    position:absolute;top:-4px;right:-4px;background:var(--berry);color:#fff;
+    font-family:'IBM Plex Mono',monospace;font-size:0.65rem;font-weight:500;
+    min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    padding:0 4px;
+  }
+  .menu-toggle{display:none;background:none;border:none;padding:6px;}
+  .menu-toggle svg{width:24px;height:24px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 28px 64px;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--berry-deep);
+    display:flex;align-items:center;gap:8px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--berry-deep);}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:0.98;
+    max-width:11ch;
+  }
+  .hero-sub{
+    font-size:1.1rem;color:var(--ink-soft);max-width:46ch;margin:22px 0 34px;line-height:1.55;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-weight:600;font-size:0.95rem;padding:14px 26px;border-radius:100px;
+    border:1.5px solid var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    transition:all .18s;
+  }
+  .btn-primary{background:var(--ink);color:var(--wool);}
+  .btn-primary:hover{background:var(--berry-deep);border-color:var(--berry-deep);}
+  .btn-ghost{background:transparent;color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--wool);}
+
+  .yarn-strand{position:absolute;top:0;right:-4%;width:52%;height:100%;z-index:1;pointer-events:none;}
+  .yarn-strand path{
+    fill:none;stroke:var(--berry);stroke-width:2.5;stroke-linecap:round;
+    stroke-dasharray:2000;stroke-dashoffset:2000;
+    animation:draw 2.4s ease-out forwards .3s;
+  }
+  .yarn-strand path.s2{stroke:var(--sage);opacity:0.85;animation-delay:.5s;}
+  .yarn-strand path.s3{stroke:var(--mustard);opacity:0.8;animation-delay:.7s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .yarn-strand path{animation:none;stroke-dashoffset:0;}
+  }
+  @media (max-width:820px){ .yarn-strand{display:none;} }
+
+  /* ---------- Stitch divider ---------- */
+  .stitch-divider{
+    display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:0 28px;
+    color:var(--ink-soft);
+  }
+  .stitch-divider .line{flex:1;height:0;border-top:1.5px dashed var(--line);}
+  .stitch-divider svg{width:20px;height:20px;flex-shrink:0;color:var(--berry-deep);}
+
+  /* ---------- Section heads ---------- */
+  .section{padding:72px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:38px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+  .section-tag{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--sage-deep);text-transform:uppercase;letter-spacing:0.07em;}
+  .section-desc{color:var(--ink-soft);max-width:52ch;font-size:1rem;line-height:1.6;}
+
+  /* ---------- Category filter ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+  .filter-chip{
+    font-family:'IBM Plex Mono',monospace;font-size:0.82rem;
+    padding:9px 18px;border-radius:100px;border:1.5px solid var(--line);
+    background:var(--paper);color:var(--ink-soft);transition:all .15s;
+  }
+  .filter-chip:hover{border-color:var(--ink);}
+  .filter-chip.active{background:var(--ink);color:var(--wool);border-color:var(--ink);}
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:24px;
+  }
+  .card{
+    background:var(--paper);border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(43,38,32,0.08), 0 16px 32px rgba(43,38,32,0.12);}
+  .card-art{
+    aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .card-art svg{width:58%;height:58%;}
+  .card-badge{
+    position:absolute;top:12px;left:12px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;
+    background:rgba(255,253,248,0.88);padding:5px 10px;border-radius:100px;color:var(--ink-soft);
+  }
+  .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .card-body h3{font-size:1.15rem;font-weight:600;}
+  .card-body p{margin:0;font-size:0.9rem;color:var(--ink-soft);line-height:1.5;flex:1;}
+  .card-meta{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-soft);opacity:0.8;}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;margin-top:6px;
+    padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .price{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:1.05rem;}
+  .add-btn{
+    background:var(--ink);color:var(--wool);border:none;border-radius:100px;
+    padding:9px 16px;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:6px;
+    transition:background .15s;
+  }
+  .add-btn:hover{background:var(--berry-deep);}
+  .add-btn svg{width:14px;height:14px;}
+
+  /* ---------- About / care ---------- */
+  .about{background:var(--denim);color:var(--wool);}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .about h2{color:var(--wool);}
+  .about-list{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:20px;}
+  .about-list li{display:flex;gap:14px;align-items:flex-start;}
+  .about-list svg{width:22px;height:22px;flex-shrink:0;color:var(--mustard);margin-top:2px;}
+  .about-list strong{display:block;font-size:0.98rem;margin-bottom:3px;}
+  .about-list span{font-size:0.9rem;color:rgba(247,241,230,0.75);line-height:1.5;}
+  .about p.lede{font-size:1.05rem;line-height:1.65;color:rgba(247,241,230,0.85);}
+  @media (max-width:760px){ .about .wrap{grid-template-columns:1fr;} }
+
+  /* ---------- Footer ---------- */
+  footer{padding:48px 0 36px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;align-items:flex-start;}
+  .footer-note{font-size:0.85rem;color:var(--ink-soft);max-width:40ch;line-height:1.5;}
+  .footer-links{display:flex;gap:22px;list-style:none;padding:0;margin:0;font-size:0.88rem;}
+  .footer-links a{text-decoration:none;color:var(--ink-soft);}
+  .footer-links a:hover{color:var(--berry-deep);}
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(43,38,32,0.4);z-index:60;
+    opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .overlay.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(420px, 92vw);
+    background:var(--wool);z-index:61;box-shadow:-12px 0 40px rgba(43,38,32,0.2);
+    transform:translateX(100%);transition:transform .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    padding:22px 24px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .drawer-head h3{font-size:1.3rem;}
+  .drawer-close{background:none;border:none;padding:6px;color:var(--ink-soft);}
+  .drawer-close svg{width:22px;height:22px;}
+  .drawer-body{flex:1;overflow-y:auto;padding:20px 24px;}
+  .empty-cart{text-align:center;padding:60px 20px;color:var(--ink-soft);}
+  .empty-cart svg{width:40px;height:40px;margin:0 auto 14px;opacity:0.5;}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .cart-item-art{width:64px;height:64px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .cart-item-art svg{width:60%;height:60%;}
+  .cart-item-info{flex:1;display:flex;flex-direction:column;gap:6px;}
+  .cart-item-top{display:flex;justify-content:space-between;gap:8px;}
+  .cart-item-top h4{font-size:0.95rem;font-weight:600;margin:0;font-family:'Inter',sans-serif;}
+  .remove-x{background:none;border:none;color:var(--ink-soft);font-size:0.78rem;text-decoration:underline;padding:0;align-self:flex-start;}
+  .qty-row{display:flex;align-items:center;gap:10px;}
+  .qty-btn{
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
+    display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--ink);
+  }
+  .qty-val{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;min-width:16px;text-align:center;}
+  .item-price{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--ink-soft);}
+  .drawer-foot{padding:20px 24px 26px;border-top:1px solid var(--line);}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+  .total-row span:first-child{font-size:0.95rem;color:var(--ink-soft);}
+  .total-row span:last-child{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;font-weight:500;}
+  .checkout-btn{
+    width:100%;background:var(--ink);color:var(--wool);border:none;border-radius:100px;
+    padding:15px;font-weight:600;font-size:0.98rem;
+  }
+  .checkout-btn:hover{background:var(--berry-deep);}
+  .checkout-btn:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed;}
+
+  /* ---------- Checkout modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(43,38,32,0.5);z-index:70;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--paper);border-radius:16px;max-width:480px;width:100%;
+    max-height:88vh;overflow-y:auto;padding:32px;
+  }
+  .modal h3{font-size:1.5rem;margin-bottom:6px;}
+  .modal .sub{color:var(--ink-soft);font-size:0.9rem;margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%;padding:11px 13px;border-radius:8px;border:1.5px solid var(--line);
+    background:var(--wool);font-family:'Inter',sans-serif;font-size:0.92rem;color:var(--ink);
+  }
+  .field textarea{resize:vertical;min-height:70px;}
+  .field input:focus, .field textarea:focus{border-color:var(--denim);outline:none;}
+  .modal-actions{display:flex;gap:10px;margin-top:22px;}
+  .modal-actions .btn{flex:1;justify-content:center;padding:13px;}
+  .order-confirm{text-align:center;padding:10px 0;}
+  .order-confirm svg{width:48px;height:48px;color:var(--sage-deep);margin-bottom:14px;}
+  .order-confirm h3{margin-bottom:8px;}
+  .order-confirm p{color:var(--ink-soft);font-size:0.92rem;line-height:1.55;}
+  .order-ref{
+    font-family:'IBM Plex Mono',monospace;background:var(--wool);border:1px dashed var(--line);
+    border-radius:10px;padding:14px;margin:18px 0;font-size:0.82rem;text-align:left;white-space:pre-wrap;
+    max-height:180px;overflow-y:auto;color:var(--ink-soft);
+  }
+  .copy-note{font-size:0.78rem;color:var(--sage-deep);margin-top:8px;min-height:14px;}
+
+  @media (max-width:820px){
+    .nav-links{display:none;}
+    .menu-toggle{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 5c-3 3-3 11 0 14M12 5c3 3 3 11 0 14M5 12h14"/></svg>
+      Loop &amp; Lark
+    </a>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">How we work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <span class="cart-count" id="cartCount" style="display:none;">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="yarn-strand" viewBox="0 0 500 500" preserveAspectRatio="none">
+      <path class="s1" d="M20,40 C220,20 260,140 120,180 C0,215 60,320 220,300 C380,280 340,420 460,460"/>
+      <path class="s2" d="M60,90 C240,80 220,190 100,220 C10,245 90,340 250,330 C400,320 380,440 480,470"/>
+      <path class="s3" d="M100,140 C260,140 200,230 110,250 C40,265 110,350 260,350"/>
+    </svg>
+    <div class="hero-inner">
+      <p class="eyebrow">Made one stitch at a time</p>
+      <h1>Crochet that's actually held by hand.</h1>
+      <p class="hero-sub">Amigurumi, blankets, wearables and small home pieces — worked stitch by stitch in small batches, not pulled off a factory line. If you can see the maker in it, that's the point.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn btn-primary">Browse the shop</a>
+        <a href="#about" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch-divider" role="presentation">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21 19 5M14 3l4 4-4 4M3 21l4-4"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <!-- SHOP -->
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">The shop</p>
+          <h2>Twelve pieces, four categories</h2>
+        </div>
+        <p class="section-desc">Every price includes materials and labor. Custom colors and sizes are always possible — just say so in your order notes.</p>
+      </div>
+
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <div class="stitch-divider" role="presentation">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21 19 5M14 3l4 4-4 4M3 21l4-4"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <!-- ABOUT / CARE -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <div>
+        <p class="section-tag" style="color:var(--mustard);">How we work</p>
+        <h2>Every piece is a queue, not a stock shelf</h2>
+        <p class="lede" style="margin-top:18px;">There's no warehouse. When you order, it either comes off the current batch or goes into the queue — usually 7–10 days for made-to-order pieces, ready to ship same week for anything marked in stock.</p>
+      </div>
+      <ul class="about-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8l7-5 7 5M5 8v10l7 4M19 8v10l-7 4"/></svg>
+          <div><strong>Real fiber, named on every tag</strong><span>Cotton, acrylic, or wool blends — the yarn and hook size are listed on each piece, not hidden behind "materials: mixed."</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16h16M8 16l3-4 3 3 4-6"/></svg>
+          <div><strong>Hand wash, lay flat</strong><span>Cold water, mild soap, reshape while damp, dry flat out of direct sun. It'll outlast anything machine-knit.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div><strong>7–10 day turnaround</strong><span>Made-to-order pieces are queued and worked in the sequence they're received. You'll get a note when yours goes on the hook.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="stitch-divider" role="presentation">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21 19 5M14 3l4 4-4 4M3 21l4-4"/></svg>
+    <span class="line"></span>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <a href="#top" class="logo" style="margin-bottom:10px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 5c-3 3-3 11 0 14M12 5c3 3 3 11 0 14M5 12h14"/></svg>
+        Loop &amp; Lark
+      </a>
+      <p class="footer-note">Questions about a custom order, a color swap, or bulk gifting? Add it to your order notes at checkout, or reach out directly and we'll work it out.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="mailto:hello@loopandlark.shop">hello@loopandlark.shop</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">Care guide</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="total-row"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Continue to order details</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+/* ---------------- Data ---------------- */
+const CATEGORIES = {
+  amigurumi: { label:'Amigurumi', accent:'berry' },
+  blanket:   { label:'Blankets & Throws', accent:'mustard' },
+  scarf:     { label:'Scarves & Wearables', accent:'sage' },
+  decor:     { label:'Home & Decor', accent:'denim' },
+};
+
+const PRODUCTS = [
+  { id:'fox', name:'Amigurumi Fox', category:'amigurumi', price:24, desc:"A sly little fox in rust and cream, stuffed firm and safety-eyed.", meta:'15cm tall · 4mm hook · acrylic', stock:'In stock' },
+  { id:'elephant', name:'Amigurumi Elephant', category:'amigurumi', price:28, desc:"Floppy ears, round belly, built for nap time.", meta:'18cm tall · 4mm hook · cotton', stock:'Made to order' },
+  { id:'bunnies', name:'Amigurumi Bunny Duo', category:'amigurumi', price:34, desc:"Two bunnies, one carrot between them. Sold as a pair.", meta:'12cm tall · 3.5mm hook · cotton', stock:'In stock' },
+  { id:'throw', name:'Chunky Throw Blanket', category:'blanket', price:72, desc:"Bulky yarn, big stitches, built for Sunday naps.", meta:'130×150cm · 8mm hook · chunky wool blend', stock:'Made to order' },
+  { id:'babyblanket', name:'Baby Blanket', category:'blanket', price:46, desc:"Soft enough for new skin, in cream and mustard stripes.", meta:'80×100cm · 5mm hook · cotton-acrylic', stock:'Made to order' },
+  { id:'grannysquare', name:'Granny Square Lap Blanket', category:'blanket', price:64, desc:"108 squares, hand-joined, no two quite the same.", meta:'100×120cm · 4mm hook · acrylic', stock:'In stock' },
+  { id:'infinityscarf', name:'Infinity Scarf', category:'scarf', price:20, desc:"One loop, endless wrap, in deep berry red.", meta:'150cm loop · 5mm hook · wool blend', stock:'In stock' },
+  { id:'beaniescarf', name:'Beanie & Scarf Set', category:'scarf', price:29, desc:"A matching set for the days that need both.", meta:'One size · 4.5mm hook · acrylic', stock:'Made to order' },
+  { id:'gloves', name:'Fingerless Gloves', category:'scarf', price:14, desc:"Warm wrists, free fingers, for typing through winter.", meta:'One size · 3.5mm hook · cotton-acrylic', stock:'In stock' },
+  { id:'planthanger', name:'Plant Hanger', category:'decor', price:17, desc:"Crocheted rope in a four-point hang, holds pots up to 20cm.", meta:'90cm drop · 6mm hook · cotton rope', stock:'In stock' },
+  { id:'coasters', name:'Coaster Set (4pc)', category:'decor', price:10, desc:"Thick single-crochet rounds that actually stop condensation.", meta:'10cm diameter · 4mm hook · cotton', stock:'In stock' },
+  { id:'tote', name:'Market Tote Bag', category:'decor', price:31, desc:"Sturdy enough for real groceries, not just for show.", meta:'35×40cm · 5mm hook · cotton rope', stock:'Made to order' },
+];
+
+/* Icon per category, tinted via currentColor from wrapper */
+const ICONS = {
+  amigurumi: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="56" r="28"/><circle cx="28" cy="30" r="12"/><circle cx="72" cy="30" r="12"/><circle cx="40" cy="52" r="2.5" fill="currentColor"/><circle cx="60" cy="52" r="2.5" fill="currentColor"/><path d="M42 66c4 4 12 4 16 0"/></svg>`,
+  blanket: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="24" width="68" height="52" rx="4"/><path d="M16 40h68M16 56h68M32 24v52M50 24v52M68 24v52"/></svg>`,
+  scarf: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 30c14-10 28-10 40 0s26 10 40 0"/><path d="M18 46c14-10 28-10 40 0s26 10 40 0"/><path d="M30 62v18M30 80h10M62 62v18M62 80h10"/></svg>`,
+  decor: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10v14"/><path d="M30 24h40l-6 14H36z"/><path d="M36 38c-8 10-8 24 0 34M64 38c8 10 8 24 0 34M50 38v34"/><ellipse cx="50" cy="80" rx="16" ry="8"/></svg>`,
+};
+
+const ACCENT_HEX = { berry:'var(--berry)', mustard:'var(--mustard-deep)', sage:'var(--sage-deep)', denim:'var(--denim)' };
+const ACCENT_BG  = { berry:'#F3E3E2', mustard:'#F5E8D2', sage:'#E4EAE0', denim:'#E1E8ED' };
+
+/* ---------------- State ---------------- */
+let cart = {};       // id -> qty
+let activeFilter = 'all';
+
+/* ---------------- Render: filters ---------------- */
+function renderFilters(){
+  const el = document.getElementById('filters');
+  const chips = [{key:'all', label:'All pieces'}, ...Object.entries(CATEGORIES).map(([key,c])=>({key,label:c.label}))];
+  el.innerHTML = chips.map(c => `<button class="filter-chip ${activeFilter===c.key?'active':''}" data-filter="${c.key}">${c.label}</button>`).join('');
+  el.querySelectorAll('.filter-chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ activeFilter = btn.dataset.filter; renderFilters(); renderProducts(); });
+  });
+}
+
+/* ---------------- Render: product grid ---------------- */
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  const list = activeFilter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.category===activeFilter);
+  grid.innerHTML = list.map(p=>{
+    const cat = CATEGORIES[p.category];
+    return `
+    <article class="card">
+      <div class="card-art" style="background:${ACCENT_BG[cat.accent]}; color:${ACCENT_HEX[cat.accent]};">
+        <span class="card-badge">${p.stock}</span>
+        ${ICONS[p.category]}
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <p class="card-meta">${p.meta}</p>
+        <div class="card-foot">
+          <span class="price">$${p.price}</span>
+          <button class="add-btn" data-id="${p.id}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Add
+          </button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  grid.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      addToCart(btn.dataset.id);
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Added`;
+      setTimeout(()=>{ btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Add`; }, 1100);
+    });
+  });
+}
+
+/* ---------------- Cart logic ---------------- */
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  renderCart();
+  openDrawer();
+}
+function changeQty(id, delta){
+  if(!cart[id]) return;
+  cart[id] += delta;
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+function removeFromCart(id){
+  delete cart[id];
+  renderCart();
+}
+function cartEntries(){
+  return Object.entries(cart).map(([id,qty])=>({ product: PRODUCTS.find(p=>p.id===id), qty })).filter(e=>e.product);
+}
+function cartTotal(){
+  return cartEntries().reduce((sum,e)=> sum + e.product.price*e.qty, 0);
+}
+function cartCount(){
+  return Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function renderCart(){
+  const body = document.getElementById('drawerBody');
+  const foot = document.getElementById('drawerFoot');
+  const entries = cartEntries();
+  const countEl = document.getElementById('cartCount');
+  const count = cartCount();
+  countEl.textContent = count;
+  countEl.style.display = count>0 ? 'flex' : 'none';
+
+  if(entries.length===0){
+    body.innerHTML = `
+      <div class="empty-cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+        <p>Your cart is empty.<br>Add a piece from the shop to get started.</p>
+      </div>`;
+    foot.style.display = 'none';
+    return;
+  }
+
+  body.innerHTML = entries.map(e=>{
+    const cat = CATEGORIES[e.product.category];
+    return `
+    <div class="cart-item">
+      <div class="cart-item-art" style="background:${ACCENT_BG[cat.accent]}; color:${ACCENT_HEX[cat.accent]};">${ICONS[e.product.category]}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-top">
+          <h4>${e.product.name}</h4>
+          <button class="remove-x" data-remove="${e.product.id}">Remove</button>
+        </div>
+        <div class="qty-row">
+          <button class="qty-btn" data-minus="${e.product.id}">−</button>
+          <span class="qty-val">${e.qty}</span>
+          <button class="qty-btn" data-plus="${e.product.id}">+</button>
+          <span class="item-price" style="margin-left:auto;">$${e.product.price*e.qty}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  body.querySelectorAll('[data-plus]').forEach(b=>b.addEventListener('click', ()=>changeQty(b.dataset.plus, 1)));
+  body.querySelectorAll('[data-minus]').forEach(b=>b.addEventListener('click', ()=>changeQty(b.dataset.minus, -1)));
+  body.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click', ()=>removeFromCart(b.dataset.remove)));
+
+  document.getElementById('cartTotal').textContent = `$${cartTotal()}`;
+  foot.style.display = 'block';
+}
+
+/* ---------------- Drawer open/close ---------------- */
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+document.getElementById('cartToggle').addEventListener('click', openDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+document.getElementById('overlay').addEventListener('click', ()=>{ closeDrawer(); closeModal(); });
+
+/* ---------------- Checkout modal ---------------- */
+function openModal(){ document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+
+function renderCheckoutForm(){
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `
+    <h3>Order details</h3>
+    <p class="sub">We'll put together your order summary — no payment is collected here, we confirm final total and shipping by email.</p>
+    <form id="checkoutForm">
+      <div class="field"><label for="cf-name">Full name</label><input id="cf-name" required></div>
+      <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required></div>
+      <div class="field"><label for="cf-address">Delivery address</label><textarea id="cf-address" required></textarea></div>
+      <div class="field"><label for="cf-notes">Order notes (color, size, custom requests)</label><textarea id="cf-notes"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cf-cancel">Back to cart</button>
+        <button type="submit" class="btn btn-primary">Place order</button>
+      </div>
+    </form>
+  `;
+  document.getElementById('cf-cancel').addEventListener('click', closeModal);
+  document.getElementById('checkoutForm').addEventListener('submit', handleOrderSubmit);
+}
+
+function buildOrderText(name, email, address, notes){
+  const entries = cartEntries();
+  const lines = entries.map(e=>`  ${e.qty} × ${e.product.name} — $${e.product.price} each — $${e.product.price*e.qty}`);
+  return [
+    `New order — Loop & Lark`,
+    ``,
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Delivery address: ${address}`,
+    notes ? `Notes: ${notes}` : null,
+    ``,
+    `Items:`,
+    ...lines,
+    ``,
+    `Total: $${cartTotal()}`,
+  ].filter(Boolean).join('\n');
+}
+
+function handleOrderSubmit(e){
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const address = document.getElementById('cf-address').value.trim();
+  const notes = document.getElementById('cf-notes').value.trim();
+  const orderText = buildOrderText(name, email, address, notes);
+  const mailto = `mailto:hello@loopandlark.shop?subject=${encodeURIComponent('New order from '+name)}&body=${encodeURIComponent(orderText)}`;
+
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `
+    <div class="order-confirm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+      <h3>Order ready to send</h3>
+      <p>Click below to send this through your email app, or copy the details to paste into email or WhatsApp.</p>
+      <div class="order-ref" id="orderRef">${orderText}</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="copyOrder">Copy details</button>
+        <a href="${mailto}" class="btn btn-primary" id="sendOrder">Send email</a>
+      </div>
+      <p class="copy-note" id="copyNote"></p>
+    </div>
+  `;
+  document.getElementById('sendOrder').addEventListener('click', ()=>{
+    cart = {};
+    renderCart();
+  });
+  document.getElementById('copyOrder').addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(orderText);
+      document.getElementById('copyNote').textContent = 'Copied to clipboard.';
+    }catch(err){
+      document.getElementById('copyNote').textContent = 'Select the text above and copy manually.';
+    }
+  });
+}
+
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  renderCheckoutForm();
+  openModal();
+});
+
+/* ---------------- Init ---------------- */
+renderFilters();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
